@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintokoPress - Repassage & Lavage à domicile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Styles globaux améliorés */
+    :root {
+      --primary: #1E3A8A;
+      --primary-light: #3B82F6;
+      --secondary: #D4AF37;
+      --secondary-light: #FBBF24;
+      --accent: #10B981;
+      --light: #F0F9FF;
+      --dark: #1F2937;
+      --gray: #6B7280;
+      --white: #FFFFFF;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    /* Header amélioré */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(to right, var(--white), var(--secondary-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .logo i {
+      color: var(--secondary);
+      font-size: 1.8rem;
+    }
+    
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--secondary);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+    
+    nav a:hover::after {
+      width: 80%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    /* Hero section améliorée */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.9)), url('kintoko.jpg') center/cover no-repeat;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(transparent, var(--white));
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(to right, var(--secondary), var(--secondary-light));
+      color: var(--primary);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 50px;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+    
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      background: linear-gradient(to right, var(--secondary-light), var(--secondary));
+    }
+    
+    .btn-whatsapp {
+      background: linear-gradient(to right, #25D366, #128C7E);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 1rem auto;
+    }
+    
+    .btn-whatsapp:hover {
+      background: linear-gradient(to right, #128C7E, #25D366);
+    }
+    
+    /* Sections améliorées */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    
+    /* Services améliorés */
+    .services, .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .card {
+      flex: 1 1 300px;
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--primary);
+      max-width: 350px;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .card i {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    .step-card {
+      position: relative;
+      padding-top: 3.5rem;
+    }
+    
+    .step-card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    /* Formulaire amélioré */
+    .form-container {
+      background-color: var(--light);
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      flex: 1 1 300px;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 2px solid #E5E7EB;
+      transition: var(--transition);
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+    
+    .clothes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .clothes-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+    
+    .clothes-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .clothes-item label {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    .clothes-item input {
+      width: 80px;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    
+    .total-box {
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      color: var(--white);
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin: 1.5rem 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    
+    .total-box span {
+      font-size: 2rem;
+      color: var(--secondary-light);
+    }
+    
+    .buttons-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    
+    /* Footer amélioré */
+    footer {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--white), var(--secondary-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .social-icons a {
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      color: var(--secondary);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+      
+      nav.active {
+        display: flex;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .form-container {
+        padding: 2rem 1rem;
+      }
+      
+      .clothes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero {
+        padding: 4rem 1rem;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+      
+      .section {
+        padding: 3rem 1rem;
+      }
+      
+      .card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-tshirt"></i>
+      <h2>KintokoPress</h2>
+    </div>
+    
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <nav id="mainNav">
+      <a href="#services">Services</a>
+      <a href="#steps">Comment ça marche</a>
+      <a href="#contact">Commander</a>
+      <a href="https://wa.me/+243844612976" target="_blank" class="btn" style="padding: 0.5rem 1.5rem; margin-left: 0;">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>KintokoPress – Vos habits entre de bonnes mains</h1>
+    <p>Repassage et lavage à domicile à Kinshasa, simple, rapide et fiable. Service professionnel avec garantie de qualité.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="#contact" class="btn">Commander maintenant</a>
+      <a href="https://wa.me/+243844612976?text=Bonjour%20KintokoPress,%20je%20veux%20passer%20une%20commande" class="btn btn-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <h2 class="section-title">Nos Services</h2>
+    <div class="services">
+      <div class="card">
+        <i class="fas fa-home"></i>
+        <h3>Repassage à domicile</h3>
+        <p>Un agent qualifié se déplace chez vous pour repasser vos vêtements avec soin et professionnalisme.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-truck"></i>
+        <h3>Collecte & Livraison</h3>
+        <p>Nous récupérons vos habits, les traitons et les livrons sous 24h avec garantie de satisfaction.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-calculator"></i>
+        <h3>Tarification automatique</h3>
+        <p>Le prix est calculé automatiquement selon vos vêtements pour plus de transparence et de fiabilité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="section" id="steps">
+    <h2 class="section-title">Comment ça marche</h2>
+    <div class="steps">
+      <div class="card step-card" data-step="1">
+        <h3>Informations</h3>
+        <p>Remplissez le formulaire avec votre nom, adresse, type et quantité de vêtements.</p>
+      </div>
+      <div class="card step-card" data-step="2">
+        <h3>Choix du service</h3>
+        <p>Sélectionnez le service souhaité : repassage à domicile ou collecte-livraison 24h.</p>
+      </div>
+      <div class="card step-card" data-step="3">
+        <h3>Confirmation & Prix</h3>
+        <p>Prix calculé automatiquement et confirmation de commande immédiate.</p>
+      </div>
+      <div class="card step-card" data-step="4">
+        <h3>Livraison</h3>
+        <p>Vos habits livrés sous 24h avec garantie de qualité et satisfaction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulaire de commande -->
+  <section class="section" id="contact">
+    <h2 class="section-title">Passer votre commande</h2>
+    
+    <div class="form-container">
+      <form id="orderForm">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Nom complet" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder="Numéro de téléphone" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <input type="text" id="address" placeholder="Adresse complète" required>
+        </div>
+        
+        <div class="form-group">
+          <select id="service" required>
+            <option value="">Choisir le service</option>
+            <option value="repassage">Repassage à domicile</option>
+            <option value="collecte">Collecte & livraison</option>
+          </select>
+        </div>
+        
+        <h3 style="text-align: center; margin: 1.5rem 0; color: var(--primary);">Vos vêtements</h3>
+        
+        <div class="clothes-grid">
+          <div class="clothes-item">
+            <label for="pantalon">Pantalons</label>
+            <input type="number" id="pantalon" min="0" value="0">
+            <small>1000 FC</small>
+          </div>
+          
+          <div class="clothes-item">
+            <label for="chemise">Chemises</label>
+            <input type="number" id="chemise" min="0" value="0">
+            <small>1000 FC</small>
+          </div>
+          
+          <div class="clothes-item">
+            <label for="culotte">Culottes</label>
+            <input type="number" id="culotte" min="0" value="0">
+            <small>1000 FC</small>
+          </div>
+          
+          <div class="clothes-item">
+            <label for="blouse">Blouses</label>
+            <input type="number" id="blouse" min="0" value="0">
+            <small>1000 FC</small>
+          </div>
+          
+          <div class="clothes-item">
+            <label for="robe">Robes</label>
+            <input type="number" id="robe" min="0" value="0">
+            <small>2000 FC</small>
+          </div>
+          
+          <div class="clothes-item">
+            <label for="autres">Autres</label>
+            <input type="number" id="autres" min="0" value="0">
+            <small>3000 FC</small>
+          </div>
+        </div>
+        
+        <div class="total-box">
+          <p>Total estimé : <span id="total">0</span> FC</p>
+        </div>
+        
+        <div class="buttons-container">
+          <button type="button" onclick="calculateTotal()" class="btn">
+            <i class="fas fa-calculator"></i> Calculer le total
+          </button>
+          
+          <a id="whatsappBtn" class="btn btn-whatsapp" href="#" target="_blank">
+            <i class="fab fa-whatsapp"></i> Envoyer sur WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">KintokoPress</div>
+      
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://wa.me/+243844612976" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+243844612976"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2025 KintokoPress | Repassage & Lavage à domicile à Kinshasa</p>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem;">Service disponible 7j/7 de 8h à 20h</p>
+    </div>
+  </footer>
+
+  <!-- Script JS amélioré -->
+  <script>
+    const prices = {
+      pantalon: 1000,
+      chemise: 1000,
+      blouse: 1000,
+      robe: 2000,
+      culotte: 1000,
+      autres: 3000
+    };
+
+    // Calcul du total
+    function calculateTotal() {
+      let total = 0;
+      total += (document.getElementById('pantalon').value || 0) * prices.pantalon;
+      total += (document.getElementById('chemise').value || 0) * prices.chemise;
+      total += (document.getElementById('robe').value || 0) * prices.robe;
+      total += (document.getElementById('culotte').value || 0) * prices.culotte;
+      total += (document.getElementById('blouse').value || 0) * prices.blouse;
+      total += (document.getElementById('autres').value || 0) * prices.autres;
+
+      // Animation du total
+      const totalElement = document.getElementById('total');
+      const currentTotal = parseInt(totalElement.textContent) || 0;
+      animateValue(totalElement, currentTotal, total, 500);
+      
+      // Mise à jour du lien WhatsApp
+      updateWhatsAppLink(total);
+      
+      // Animation des cartes de vêtements
+      animateClothesItems();
+    }
+
+    // Animation du compteur
+    function animateValue(element, start, end, duration) {
+      const range = end - start;
+      const increment = end > start ? 1 : -1;
+      const stepTime = Math.abs(Math.floor(duration / range));
+      let current = start;
+      
+      const timer = setInterval(() => {
+        current += increment;
+        element.textContent = current;
+        
+        if (current === end) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    // Animation des cartes de vêtements
+    function animateClothesItems() {
+      const clothesItems = document.querySelectorAll('.clothes-item');
+      clothesItems.forEach((item, index) => {
+        const input = item.querySelector('input');
+        if (input.value > 0) {
+          setTimeout(() => {
+            item.style.transform = 'scale(1.05)';
+            item.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.15)';
+            
+            setTimeout(() => {
+              item.style.transform = '';
+              item.style.boxShadow = '';
+            }, 300);
+          }, index * 100);
+        }
+      });
+    }
+
+    // Mise à jour du lien WhatsApp
+    function updateWhatsAppLink(total) {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const service = document.getElementById('service').value;
+      
+      // Vérification des champs obligatoires
+      if (!name || !phone || !address || !service) {
+        alert("Veuillez remplir tous les champs obligatoires avant d'envoyer la commande.");
+        document.getElementById('whatsappBtn').href = "#";
+        return;
+      }
+      
+      const pantalon = document.getElementById('pantalon').value || 0;
+      const chemise = document.getElementById('chemise').value || 0;
+      const culotte = document.getElementById('culotte').value || 0;
+      const blouse = document.getElementById('blouse').value || 0;
+      const robe = document.getElementById('robe').value || 0;
+      const autres = document.getElementById('autres').value || 0;
+      
+      const message = `Nouvelle commande KintokoPress%0A%0A*Informations client*%0ANom: ${encodeURIComponent(name)}%0ATéléphone: ${encodeURIComponent(phone)}%0AAdresse: ${encodeURIComponent(address)}%0AService: ${encodeURIComponent(service)}%0A%0A*Détails de la commande*%0APantalons: ${pantalon} x 1000 FC%0AChemises: ${chemise} x 1000 FC%0ACulottes: ${culotte} x 1000 FC%0ABlouses: ${blouse} x 1000 FC%0ARobes: ${robe} x 2000 FC%0AAutres: ${autres} x 3000 FC%0A%0A*TOTAL: ${total} FC*%0A%0AMerci de confirmer cette commande.`;
+      
+      document.getElementById('whatsappBtn').href = `https://wa.me/+243844612976?text=${message}`;
+    }
+
+    // Menu mobile
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('mainNav').classList.toggle('active');
+      const icon = this.querySelector('i');
+      if (icon.classList.contains('fa-bars')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Fermer le menu mobile en cliquant sur un lien
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.getElementById('mainNav').classList.remove('active');
+        document.getElementById('mobileMenuBtn').querySelector('i').classList.remove('fa-times');
+        document.getElementById('mobileMenuBtn').querySelector('i').classList.add('fa-bars');
+      });
+    });
+
+    // Calcul automatique lors de la modification des quantités
+    document.querySelectorAll('.clothes-item input').forEach(input => {
+      input.addEventListener('input', function() {
+        // Petit effet visuel
+        this.parentElement.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+          this.parentElement.style.transform = '';
+        }, 200);
+        
+        // Calcul après un délai pour éviter des calculs trop fréquents
+        clearTimeout(window.calculateTimeout);
+        window.calculateTimeout = setTimeout(calculateTotal, 300);
+      });
+    });
+
+    // Initialisation du total
+    calculateTotal();
+  </script>
+
+</body>
+</html>
